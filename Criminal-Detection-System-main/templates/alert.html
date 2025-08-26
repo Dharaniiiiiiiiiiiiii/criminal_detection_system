@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Face Recognition Alert Test</title>
+</head>
+<body>
+    <h1>Face Recognition Alert System</h1>
+    <h1>A person detection alert.</h1>
+
+    <script>
+        function showAlert(name, imagePath) {
+            const alertBox = document.createElement('div');
+            alertBox.style.position = 'fixed';
+            alertBox.style.bottom = '20px';
+            alertBox.style.right = '20px';
+            alertBox.style.zIndex = '9999';
+            alertBox.style.padding = '10px';
+            alertBox.style.border = '1px solid #333';
+            alertBox.style.backgroundColor = '#fff';
+            alertBox.style.boxShadow = '0 0 10px rgba(0,0,0,0.3)';
+            alertBox.innerHTML = `
+                <strong>Alert: ${name}</strong><br/>
+                <img src="${imagePath}" width="100"><br/>
+            `;
+            document.body.appendChild(alertBox);
+            setTimeout(() => alertBox.remove(), 5000);
+        }
+
+        // Simulate face recognition alert event
+        function simulateDetection() {
+            const mockData = {
+                name: "Sara",
+                image: "https://via.placeholder.com/100?text=Sara"
+            };
+
+            if (Notification.permission === "granted") {
+                new Notification("Person Detected", { body: mockData.name });
+            }
+
+            showAlert(mockData.name, mockData.image);
+        }
+
+        // Request permission for browser notifications
+        document.addEventListener("DOMContentLoaded", () => {
+            if (Notification.permission !== "granted") {
+                Notification.requestPermission();
+            }
+
+            // Simulate alert after 2 seconds
+            setTimeout(simulateDetection, 2000);
+        });
+    </script>
+</body>
+</html>
